@@ -1,0 +1,31 @@
+# Skill sets for every agent. Per-machine overrides go in ~/.config/skm/local.toml
+# (same format: flip `enabled`, add private sets). Run `skm sync` after editing.
+
+[agents]
+# Agent id (as used by the `skills` CLI) -> its global skills dir.
+# A dir is used only when its parent exists, i.e. the agent is installed.
+claude-code = "~/.claude/skills"
+codex = "~/.agents/skills"           # Codex reads the shared ~/.agents/skills
+
+# Local sets: skills are symlinked, so edits show up immediately.
+[sets.mine]
+path = "skills"
+enabled = true
+
+# Remote sets: installed with `npx skills add owner/repo@commit -g`.
+# `skm update <set>` bumps `commit`; `skills` limits the set (globs ok; omit for all).
+[sets.anthropic]
+source = "anthropics/skills"
+commit = "c82f95bc9d46711013adb11f692bcd915f559ce0"
+skills = ["skill-creator", "pdf", "docx", "xlsx", "pptx"]
+enabled = false
+
+[sets.janestreet]
+source = "janestreet/agent_skills"
+commit = "45a7e47ad18b692e0df94df5619bc38b482f3d51"
+enabled = false
+
+[sets.mattpocock]
+source = "mattpocock/skills"
+commit = "688f28b1fffc493a91d0d92f4a41ec1a8a853194"
+enabled = false

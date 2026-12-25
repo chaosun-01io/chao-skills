@@ -1,0 +1,31 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: uvx ruff check . && uvx ruff format --check .
+      - run: uv run pytest -q
+      - name: smoke test against the real skills CLI
+        env:
+          SKM_REPO: ${{ github.workspace }}
+        run: |
+          export HOME="$RUNNER_TEMP/home" XDG_CONFIG_HOME= XDG_STATE_HOME=
+          mkdir -p "$HOME/.claude"
+          skm() { uv run --project "$SKM_REPO" skm "$@"; }
+          skm sync
+          test -L "$HOME/.claude/skills/py-env" && test -L "$HOME/.agents/skills/py-env"
+          skm enable anthropic/pdf
+          test -f "$HOME/.agents/skills/pdf/SKILL.md" && test -L "$HOME/.claude/skills/pdf"
+          skm disable anthropic
+          test ! -e "$HOME/.agents/skills/pdf"
+          skm doctor
