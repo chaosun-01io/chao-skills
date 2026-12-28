@@ -59,6 +59,24 @@ Remote sets also need Node 22.20 or newer. If your `node` is older, `skm` falls 
 shared `skills.toml` instead. `add` writes to `skills.toml` by default, or to
 `local.toml` with `--local`.
 
+## The `note-point` skill
+
+Saves a point from the current session so you can come back to it later, from any project.
+Type `/note-point`, or say "bookmark that" or "记一下". Add `full` to also save the state of the work.
+`/note-point list`, `open <id>`, `done <id>` and `review` bring notes back.
+
+Each note is one Markdown file. The folder is the first of these that is set:
+
+1. the `NOTE_POINT_DIR` environment variable
+2. `dir` in `~/.config/note-point/config.json`, written by `/note-point config <folder>`
+3. `~/.local/share/note-points`
+
+An Obsidian vault folder works well. It needs Python 3.9 or newer, on Linux or macOS.
+
+It is not called `bookmark` because the Claude VS Code extension already has a Bookmarks feature,
+opened with `/bookmarks`. That one marks whole responses inside one session. This one saves a single
+point, with your comment, to a file you can find from any project or agent.
+
 ## Sets
 
 ```toml
